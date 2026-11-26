@@ -24,6 +24,26 @@ section{padding:68px 0}.section-head{margin-bottom:28px}.kicker{font-size:12px;c
 footer{padding:20px 0;color:#8792a5;font-size:12px;text-align:center}
 @media(max-width:760px){.wrap{width:min(100% - 30px,600px)}nav{gap:12px;font-size:12px}.hero{padding:58px 0}.hero-grid{grid-template-columns:1fr;gap:28px}.profile-card{max-width:440px}.grid{grid-template-columns:1fr}section{padding:52px 0}.timeline-item{grid-template-columns:1fr;gap:5px}.section-head h2{font-size:26px}}
 @media(max-width:430px){nav a:nth-child(2),nav a:nth-child(3){display:none}.actions .btn{flex:1}}
+/* 简单动画与动效 */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes heroGlow{0%{background-position:0% 0%}50%{background-position:100% 50%}100%{background-position:0% 0%}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.hero{animation:heroGlow 14s ease infinite;background-size:180% 180%}
+.hero h1{animation:fadeUp .8s ease both}
+.hero .role,.hero .intro,.hero .actions{animation:fadeUp .8s ease .12s both}
+.profile-card{animation:floatSoft 6s ease-in-out infinite}
+.card,.timeline-item{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover,.timeline-item:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(28,54,103,.10)}
+.tag{transition:transform .2s ease,background .2s ease}
+.tag:hover{transform:translateY(-2px) scale(1.04);background:#dbe7ff}
+.btn{transition:transform .2s ease,box-shadow .2s ease}
+.btn.primary:hover{box-shadow:0 10px 22px rgba(36,87,214,.28)}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--blue);transition:width .25s ease}
+nav a:hover::after{width:100%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -33,12 +53,12 @@ footer{padding:20px 0;color:#8792a5;font-size:12px;text-align:center}
 <div><div class="eyebrow">PERSONAL PORTFOLIO / 2026</div><h1>臧玮</h1><div class="role">电子测试实习生 · 硬件测试实习</div>
 <p class="intro">上海电子信息职业技术学院集成电路专业在读。具备基础电路知识与实验操作经验，接触过集成电路测试设备、电子测量仪器、原理图绘制及电路板焊接。希望从电子测试、基础测量、实验辅助与数据记录等工作入手，持续提升专业技能。</p>
 <div class="actions"><a class="btn primary" href="#projects">查看项目经历</a><a class="btn" href="#contact">联系我</a></div></div>
-<aside class="profile-card"><div class="monogram">臧</div><h3>求职信息</h3><p>专注基础电子测试与硬件实践</p><div class="quick"><div><b>大专</b><small>当前学历</small></div><div><b>2027</b><small>预计毕业</small></div><div><b>上海</b><small>期望城市</small></div><div><b>6–9K</b><small>期望薪资</small></div></div></aside>
+<aside class="profile-card"><div class="monogram">臧</div><h3>求职信息</h3><p>专注基础电子测试与硬件实践</p><div class="quick"><div><b>大专</b><small>当前学历</small></div><div><b>2027</b><small>预计毕业</small></div><div><b>上海</b><small>期望城市</small></div><div><b>英语B级</b><small>英语水平</small></div></div></aside>
 </div></section>
 <section id="about"><div class="wrap"><div class="section-head"><div class="kicker">ABOUT</div><h2>关于我</h2><p>以专业学习为基础，重视实际操作与工作协作。</p></div><div class="grid">
 <article class="card"><div class="meta">2024 — 2027</div><h3>上海电子信息职业技术学院</h3><p>大专 · 集成电路专业</p><ul><li>主修集成电路工艺、版图设计、制造与封装等课程</li><li>学习电子电路基础知识，具备基础电路分析能力</li><li>接触万用表、示波器、直流稳压电源及电烙铁等设备</li><li>主修课程：集成电路工艺、集成电路版图设计、集成电路制造与封装、Python、AIGC</li></ul></article>
 <article class="card"><div class="meta">2021 — 2023</div><h3>上海市航空服务学校</h3><p>中专/中技</p><ul><li>学习机械钳工相关课程</li><li>接触机械绘图与电气原理</li><li>钳工中级</li></ul></article>
-<article class="card"><div class="meta">荣誉奖项</div><h3>职业院校学生技能大赛</h3><p>电子电器与集成电路赛道（高职组）团队三等奖</p><ul><li>参与 FPGA 板级调试及半导体基础工艺相关赛项任务</li><li>与团队协作完成赛项全流程任务</li></ul></article>
+<article class="card"><div class="meta">荣誉奖项</div><h3>职业院校学生技能大赛</h3><p>电子电器与集成电路赛道（高职组）团队三等奖</p><ul><li>参与 FPGA 板级调试及半导体基础工艺相关赛项任务</li><li>与团队协作完成赛项全流程任务</li><li>英语B级</li></ul></article>
 </div></div></section>
 <section id="skills" style="background:#fff"><div class="wrap"><div class="section-head"><div class="kicker">SKILLS</div><h2>专业技能</h2><p>目前掌握的基础工具与操作能力。</p></div><div class="grid">
 <article class="card"><h3>电子测量与仪器操作</h3><p>能够使用万用表进行电压、电阻及通断测量；能够调节示波器时基与幅度并观察电路波形。</p><div class="skills"><span class="tag">万用表</span><span class="tag">示波器</span><span class="tag">直流稳压电源</span></div></article>
@@ -56,7 +76,12 @@ footer{padding:20px 0;color:#8792a5;font-size:12px;text-align:center}
 <div class="timeline-item"><div class="date">兼职经历</div><div><h3>咖啡店兼职</h3><p>根据门店工作流程完成日常服务及产品制作；配合团队完成日常运营任务，与顾客及同事保持有效沟通，处理日常工作中的常见问题。</p></div></div>
 <div class="timeline-item"><div class="date">在校期间</div><div><h3>文学社摄影部 · 副部长 / 活动执行</h3><p>为校级及班级活动拍摄素材，协助策划文学社社团活动。</p></div></div>
 </div></div></section>
-<section class="contact" id="contact"><div class="wrap contact-grid"><div><div class="kicker" style="color:#9db8ff">CONTACT</div><h2 style="font-size:30px;margin:6px 0">期待与你交流</h2><p>求职方向：电子测试实习生 / 硬件测试实习 · 期望城市：上海</p></div><div class="contact-links"><a href="tel:17749773233">电话：177 4977 3233</a><a href="mailto:weizangmmk@gmail.com">邮箱：weizangmmk@gmail.com</a></div></div></section>
+<section class="contact" id="contact"><div class="wrap contact-grid"><div><div class="kicker" style="color:#9db8ff">CONTACT</div><h2 style="font-size:30px;margin:6px 0">期待与你交流</h2><p>期望城市：上海 · 英语B级</p></div><div class="contact-links"><a href="tel:17749773233">电话：177 4977 3233</a><a href="mailto:weizangmmk@gmail.com">邮箱：weizangmmk@gmail.com</a></div></div></section>
 </main>
 <footer>© 2026 臧玮 · 个人求职主页</footer>
+<script>
+document.querySelectorAll('section, .card, .timeline-item, .profile-card').forEach(function(el){el.classList.add('reveal')});
+var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
 </body></html>
